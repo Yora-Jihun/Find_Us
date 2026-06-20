@@ -11,6 +11,28 @@
         'message' => session('status'),
     ])
 
+    @php($identityId = auth()->user()->employee_id ?? auth()->user()->employer_id)
+    @php($identityLabel = auth()->user()->isEmployee() ? 'Employee ID' : 'Employer ID')
+
+    <div class="bg-white border border-emerald-100 p-5">
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <p class="text-xs font-medium text-emerald-700">{{ $identityLabel }}</p>
+                <p class="text-sm text-gray-500 mt-1">Share this ID so others can find your profile without using email.</p>
+            </div>
+            <button type="button" onclick="navigator.clipboard.writeText('{{ $identityId }}').then(() => Livewire.dispatch('notify', 'Copied to clipboard')).catch(() => Livewire.dispatch('notify', 'Copy failed'))" class="inline-flex h-9 w-9 items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition" aria-label="Copy {{ $identityLabel }}">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V5a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-4" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 9V5a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-4" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15V9a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H7a2 2 0 01-2-2z" />
+                </svg>
+            </button>
+        </div>
+        <div class="mt-4 bg-gray-50 px-3 py-2.5">
+            <code class="break-all text-sm font-semibold text-gray-900">{{ $identityId }}</code>
+        </div>
+    </div>
+
     <div class="bg-white border border-gray-100 p-6">
         <div class="flex items-center gap-5 mb-6">
             <label for="avatarInput" class="cursor-pointer relative group flex-shrink-0">
@@ -70,7 +92,7 @@
 
                 <div class="relative">
                     <label for="suffix" class="block text-xs font-medium text-gray-500 mb-1.5">Suffix</label>
-                    <select id="suffix" wire:model="suffix" class="w-full bg-gray-50 px-3 py-2 pr-10 text-sm text-gray-900 border border-gray-100  focus:outline-none focus:border-emerald-300 focus:bg-white transition appearance-none" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 fill=%27none%27 stroke=%27%239ca3af%27 stroke-width=%272%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;">
+                    <select id="suffix" wire:model="suffix"                     class="w-full bg-gray-50 px-3 py-2 pr-12 text-sm text-gray-900 border border-gray-100 focus:outline-none focus:border-emerald-300 focus:bg-white transition select-arrow">
                         <option value="">None</option>
                         <option value="Jr.">Jr.</option>
                         <option value="Sr.">Sr.</option>
@@ -95,7 +117,7 @@
                 <div class="relative">
                     <label for="contact_to" class="block text-xs font-medium text-gray-500 mb-1.5">Contact Number</label>
                     <div class="flex">
-                        <select id="country_code" wire:model="country_code" class="inline-flex items-center px-3 py-2 pr-8 text-sm text-gray-900 bg-gray-50 border border-r-0 border-gray-100  focus:outline-none focus:border-emerald-300 focus:bg-white transition appearance-none w-28" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 fill=%27none%27 stroke=%27%239ca3af%27 stroke-width=%272%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 8px center; background-size: 14px;">
+                        <select id="country_code" wire:model="country_code"                             class="inline-flex items-center px-3 py-2 pr-10 text-sm text-gray-900 bg-gray-50 border border-r-0 border-gray-100 focus:outline-none focus:border-emerald-300 focus:bg-white transition appearance-none w-28 select-arrow">
                             <option value="+63">+63</option>
                             <option value="+1">+1</option>
                             <option value="+44">+44</option>

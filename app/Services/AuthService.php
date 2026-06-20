@@ -2,8 +2,11 @@
 
 namespace App\Services;
 
+use App\Enums\InvitationStatus;
 use App\Enums\UserRole;
+use App\Models\Invitation;
 use App\Models\User;
+use App\Notifications\InvitationCreated;
 use App\Support\EmailFormatter;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Arr;
@@ -26,6 +29,13 @@ class AuthService
         $user->password = $data['password'];
         $user->setAttribute('fullname', $user->full_name);
         $user->save();
+
+        Invitation::where(function ($query) use ($user): void {
+            $query->where('email', $user->email)
+                ->orWhere('employee_id', $user->id);
+        })
+            ->where('status', InvitationStatus::Pending->value)
+            ->each(fn (Invitation $invitation) => $user->notify(new InvitationCreated($invitation)));
 
         return $user;
     }

@@ -11,6 +11,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -24,6 +27,8 @@ use Illuminate\Support\Str;
  * @property string|null $suffix
  * @property string|null $fullname
  * @property UserRole $role
+ * @property string|null $employee_id
+ * @property string|null $employer_id
  *
  * @phpstan-property string|null $fullname
  *
@@ -37,7 +42,7 @@ use Illuminate\Support\Str;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['first_name', 'middle_name', 'last_name', 'suffix', 'fullname', 'role', 'email', 'password', 'country_code', 'contact_to', 'avatar'])]
+#[Fillable(['first_name', 'middle_name', 'last_name', 'suffix', 'fullname', 'role', 'employee_id', 'employer_id', 'email', 'password', 'country_code', 'contact_to', 'avatar'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -51,6 +56,28 @@ class User extends Authenticatable
             'password' => 'hashed',
             'role' => UserRole::class,
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $user): void {
+            if ($user->isEmployee() && $user->employee_id === null) {
+                $user->employee_id = self::generateIdentityId('EMP');
+            }
+
+            if ($user->isEmployer() && $user->employer_id === null) {
+                $user->employer_id = self::generateIdentityId('EMPLOYER');
+            }
+        });
+    }
+
+    private static function generateIdentityId(string $prefix): string
+    {
+        do {
+            $identityId = $prefix.'-'.Str::upper(Str::random(8));
+        } while (self::query()->where('employee_id', $identityId)->orWhere('employer_id', $identityId)->exists());
+
+        return $identityId;
     }
 
     public function hasRole(UserRole|string $role): bool
@@ -76,6 +103,24 @@ class User extends Authenticatable
             UserRole::Employer => 'Employer',
             UserRole::Employee => 'Employee',
         };
+    }
+
+    /**
+     * @return BelongsToMany<Company, $this, Pivot>
+     */
+    public function companies(): BelongsToMany
+    {
+        return $this->belongsToMany(Company::class)
+            ->withPivot('department_id')
+            ->withTimestamps();
+    }
+
+    /**
+     * @return HasMany<Attendance, $this>
+     */
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
     }
 
     /**

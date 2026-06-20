@@ -93,21 +93,33 @@
             <span class="nav-text whitespace-nowrap">Dashboard</span>
         </a>
 
-        <a href="#" wire:navigate
-           class="sidebar-item flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 {{ $active === 'calendar' ? 'active' : '' }}">
-            <svg class="w-[18px] h-[18px] text-gray-500 flex-shrink-0 {{ $active === 'calendar' ? '!text-emerald-600' : '' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
-            </svg>
-            <span class="nav-text whitespace-nowrap">Calendar</span>
-        </a>
+        @if(auth()->user()->isEmployer())
+            <a href="{{ route('employer.companies') }}" wire:navigate
+               class="sidebar-item flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 {{ $active === 'company' ? 'active' : '' }}">
+                <svg class="w-[18px] h-[18px] text-gray-500 flex-shrink-0 {{ $active === 'company' ? '!text-emerald-600' : '' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01"/><path d="M15 10h.01"/>
+                </svg>
+                <span class="nav-text whitespace-nowrap">Company</span>
+            </a>
+        @endif
 
-        <a href="#" wire:navigate
-           class="sidebar-item flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 {{ $active === 'attendance' ? 'active' : '' }}">
-            <svg class="w-[18px] h-[18px] text-gray-500 flex-shrink-0 {{ $active === 'attendance' ? '!text-emerald-600' : '' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
-            </svg>
-            <span class="nav-text whitespace-nowrap">Attendance</span>
-        </a>
+        @if(auth()->user()->isEmployee())
+            <a href="{{ route('employee.invitations') }}" wire:navigate
+               class="sidebar-item flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 {{ $active === 'invitations' ? 'active' : '' }}">
+                <svg class="w-[18px] h-[18px] text-gray-500 flex-shrink-0 {{ $active === 'invitations' ? '!text-emerald-600' : '' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Z"/><path d="m22 6-10 7L2 6"/>
+                </svg>
+                <span class="nav-text whitespace-nowrap">Invitations</span>
+            </a>
+
+            <a href="{{ route('employee.attendance') }}" wire:navigate
+               class="sidebar-item flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 {{ $active === 'attendance' ? 'active' : '' }}">
+                <svg class="w-[18px] h-[18px] text-gray-500 flex-shrink-0 {{ $active === 'attendance' ? '!text-emerald-600' : '' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span class="nav-text whitespace-nowrap">Attendance</span>
+            </a>
+        @endif
 
         <a href="#" wire:navigate
            class="sidebar-item flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 {{ $active === 'planning' ? 'active' : '' }}">
@@ -115,14 +127,6 @@
                 <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
             </svg>
             <span class="nav-text whitespace-nowrap">Planning</span>
-        </a>
-
-        <a href="#" wire:navigate
-           class="sidebar-item flex items-center gap-2.5 px-3 py-2 text-[13px] text-gray-700 {{ $active === 'company' ? 'active' : '' }}">
-            <svg class="w-[18px] h-[18px] text-gray-500 flex-shrink-0 {{ $active === 'company' ? '!text-emerald-600' : '' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-            <span class="nav-text whitespace-nowrap">Company</span>
         </a>
 
         <a href="#" wire:navigate

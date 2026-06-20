@@ -120,8 +120,7 @@
                                     id="suffix"
                                     name="suffix"
                                     wire:model="suffix"
-                                    class="block w-full border border-gray-200 bg-white px-4 py-3 pr-10 text-sm text-slate-900 outline-none transition duration-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 appearance-none"
-                                    style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 fill=%27none%27 stroke=%27%239ca3af%27 stroke-width=%272%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;"
+                                    class="block w-full border border-gray-200 bg-white px-4 py-3 pr-12 text-sm text-slate-900 outline-none transition duration-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 appearance-none select-arrow"
                                     >
                                     <option value="">None</option>
                                     <option value="Jr.">Jr.</option>

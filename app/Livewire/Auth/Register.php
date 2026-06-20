@@ -67,7 +67,7 @@ class Register extends Component
 
         auth()->login($user);
 
-        $this->redirect($user->isEmployer() ? route('employer-dashboard') : route('employee-dashboard'));
+        $this->redirect(route('dashboard'));
     }
 
     public function render(): View
