@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Auth;
 
+use App\Enums\UserRole;
 use App\Services\AuthService;
 use App\Support\EmailFormatter;
 use Illuminate\View\View;
@@ -18,6 +19,8 @@ class Register extends Component
     public string $suffix = '';
 
     public string $email = '';
+
+    public string $role = UserRole::Employee->value;
 
     public string $password = '';
 
@@ -41,6 +44,7 @@ class Register extends Component
             'last_name' => ['required', 'string', 'max:255'],
             'suffix' => ['nullable', 'string', 'max:10'],
             'email' => ['required', 'string', 'email', 'max:255'],
+            'role' => ['required', 'string', 'in:'.implode(',', UserRole::values())],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }
@@ -57,12 +61,13 @@ class Register extends Component
             'last_name' => $data['last_name'],
             'suffix' => $data['suffix'] ?: null,
             'email' => $data['email'],
+            'role' => $data['role'],
             'password' => $data['password'],
         ]);
 
         auth()->login($user);
 
-        $this->redirect(route('dashboard'));
+        $this->redirect($user->isEmployer() ? route('employer-dashboard') : route('employee-dashboard'));
     }
 
     public function render(): View

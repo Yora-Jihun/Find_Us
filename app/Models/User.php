@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserRole;
 use App\Support\EmailFormatter;
 use App\Support\NameFormatter;
 use Database\Factories\UserFactory;
@@ -22,6 +23,7 @@ use Illuminate\Support\Str;
  * @property string|null $last_name
  * @property string|null $suffix
  * @property string|null $fullname
+ * @property UserRole $role
  *
  * @phpstan-property string|null $fullname
  *
@@ -35,7 +37,7 @@ use Illuminate\Support\Str;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['first_name', 'middle_name', 'last_name', 'suffix', 'fullname', 'email', 'password', 'country_code', 'contact_to', 'avatar'])]
+#[Fillable(['first_name', 'middle_name', 'last_name', 'suffix', 'fullname', 'role', 'email', 'password', 'country_code', 'contact_to', 'avatar'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -47,7 +49,33 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserRole::class,
         ];
+    }
+
+    public function hasRole(UserRole|string $role): bool
+    {
+        $expectedRole = $role instanceof UserRole ? $role : UserRole::from($role);
+
+        return $this->role === $expectedRole;
+    }
+
+    public function isEmployee(): bool
+    {
+        return $this->hasRole(UserRole::Employee);
+    }
+
+    public function isEmployer(): bool
+    {
+        return $this->hasRole(UserRole::Employer);
+    }
+
+    public function roleLabel(): string
+    {
+        return match ($this->role) {
+            UserRole::Employer => 'Employer',
+            UserRole::Employee => 'Employee',
+        };
     }
 
     /**

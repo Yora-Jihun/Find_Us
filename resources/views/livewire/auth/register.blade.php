@@ -7,10 +7,10 @@
                 <div class="w-full max-w-md space-y-6">
                     <div class="space-y-6">
                         <a href="{{ route('welcome') }}" wire:navigate class="inline-flex items-center gap-3 transition-all duration-200 ease-out hover:opacity-90">
-                            <span class="grid h-11 w-11 place-items-center bg-blue-600 text-sm font-bold text-white">
-                                YA
+                            <span class="grid h-11 w-11 place-items-center bg-emerald-600 text-sm font-bold text-white">
+                                FU
                             </span>
-                            <span class="text-lg font-semibold tracking-tight text-slate-950">Yora Arki</span>
+                            <span class="text-lg font-semibold tracking-tight text-slate-950">Findus</span>
                         </a>
 
                         <div class="space-y-2">
@@ -31,6 +31,36 @@
                                 'class' => 'mb-4',
                             ])
                         @enderror
+
+                        <div class="space-y-3">
+                            <p class="text-sm font-medium text-slate-700">
+                                I want to join as
+                            </p>
+
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <label class="relative cursor-pointer rounded-none border-2 {{ $role === 'employee' ? 'border-emerald-600 bg-emerald-50' : 'border-gray-200 bg-white hover:border-emerald-300' }} p-4 transition">
+                                    <input type="radio" name="role" value="employee" wire:model.live="role" class="peer sr-only">
+                                    <span class="absolute right-5 top-5 hidden h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white peer-checked:flex">✓</span>
+                                    <span class="block pr-6 text-sm font-semibold text-slate-900">Employee</span>
+                                    <span class="mt-1 block pr-6 text-xs leading-5 text-slate-500">
+                                        Join a company, accept invitations, and manage attendance.
+                                    </span>
+                                </label>
+
+                                <label class="relative cursor-pointer rounded-none border-2 {{ $role === 'employer' ? 'border-emerald-600 bg-emerald-50' : 'border-gray-200 bg-white hover:border-emerald-300' }} p-4 transition">
+                                    <input type="radio" name="role" value="employer" wire:model.live="role" class="peer sr-only">
+                                    <span class="absolute right-5 top-5 hidden h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white peer-checked:flex">✓</span>
+                                    <span class="block pr-6 text-sm font-semibold text-slate-900">Employer</span>
+                                    <span class="mt-1 block pr-6 text-xs leading-5 text-slate-500">
+                                        Create and manage company workspaces, teams, and employees.
+                                    </span>
+                                </label>
+                            </div>
+
+                            @error('role')
+                                <p class="text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
 
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                             @include('livewire.auth.partials.input-field', [
@@ -90,7 +120,7 @@
                                     id="suffix"
                                     name="suffix"
                                     wire:model="suffix"
-                                    class="block w-full border border-gray-200 bg-white px-4 py-3 pr-10 text-sm text-slate-900 outline-none transition duration-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 appearance-none"
+                                    class="block w-full border border-gray-200 bg-white px-4 py-3 pr-10 text-sm text-slate-900 outline-none transition duration-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 appearance-none"
                                     style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%2716%27 fill=%27none%27 stroke=%27%239ca3af%27 stroke-width=%272%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;"
                                     >
                                     <option value="">None</option>
@@ -126,7 +156,7 @@
 
                         <button
                             type="submit"
-                            class="inline-flex w-full items-center justify-center bg-[#0A5FFF] px-4 py-3.5 text-sm font-semibold text-white transition duration-200 hover:bg-[#0757E8] focus:outline-none focus:ring-4 focus:ring-blue-500/20"
+                            class="inline-flex w-full items-center justify-center bg-[#059669] px-4 py-3.5 text-sm font-semibold text-white transition duration-200 hover:bg-[#047857] focus:outline-none focus:ring-4 focus:ring-emerald-500/20"
                             >
                             Create account
                         </button>
@@ -156,7 +186,7 @@
 
                     <p class="text-center text-sm text-slate-500">
                         Already have an account?
-                        <a href="{{ route('login') }}" wire:navigate class="font-semibold text-[#0A5FFF] transition-all duration-200 ease-out hover:text-[#0757E8]">
+                        <a href="{{ route('login') }}" wire:navigate class="font-semibold text-[#059669] transition-all duration-200 ease-out hover:text-[#047857]">
                             Sign in
                         </a>
                     </p>

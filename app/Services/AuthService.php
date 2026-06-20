@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Support\EmailFormatter;
 use Illuminate\Auth\AuthenticationException;
@@ -12,11 +13,16 @@ use Illuminate\Support\Facades\Cookie;
 class AuthService
 {
     /**
-     * @param  array{first_name: string, middle_name: string|null, last_name: string, suffix: string|null, email: string, password: string}  $data
+     * @param  array{first_name: string, middle_name: string|null, last_name: string, suffix: string|null, role: UserRole|string, email: string, password: string}  $data
      */
     public function register(array $data): User
     {
-        $user = new User(Arr::except($data, ['password']));
+        $role = $data['role'] instanceof UserRole ? $data['role'] : UserRole::from($data['role']);
+
+        $user = new User([
+            ...Arr::except($data, ['password', 'role']),
+            'role' => $role->value,
+        ]);
         $user->password = $data['password'];
         $user->setAttribute('fullname', $user->full_name);
         $user->save();

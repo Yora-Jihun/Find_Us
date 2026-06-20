@@ -17,8 +17,18 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
-        return view('pages.dashboard');
+        $user = auth()->user();
+
+        return redirect()->route($user?->isEmployer() ? 'employer-dashboard' : 'employee-dashboard');
     })->name('dashboard');
+
+    Route::get('/employer/dashboard', function () {
+        return view('pages.dashboard');
+    })->middleware('role:employer')->name('employer-dashboard');
+
+    Route::get('/employee/dashboard', function () {
+        return view('pages.dashboard');
+    })->middleware('role:employee')->name('employee-dashboard');
 
     Route::get('/profile-settings', ProfileSettings::class)->name('profile-settings');
 

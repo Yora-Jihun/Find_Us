@@ -43,6 +43,24 @@ class AuthRouteTest extends TestCase
 
         $this->actingAs($user)
             ->get(route('dashboard'))
-            ->assertOk();
+            ->assertRedirect(route('employee-dashboard'));
+    }
+
+    public function test_employee_dashboard_is_restricted_to_employees(): void
+    {
+        $user = User::factory()->employer()->create();
+
+        $this->actingAs($user)
+            ->get(route('employee-dashboard'))
+            ->assertForbidden();
+    }
+
+    public function test_employer_dashboard_is_restricted_to_employers(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('employer-dashboard'))
+            ->assertForbidden();
     }
 }

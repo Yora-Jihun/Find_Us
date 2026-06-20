@@ -54,7 +54,7 @@
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white text-sm font-medium rounded-none hover:bg-blue-700 transition">Update Password</button>
+                <button type="submit" class="px-5 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-none hover:bg-emerald-700 transition">Update Password</button>
             </div>
         </form>
     </div>

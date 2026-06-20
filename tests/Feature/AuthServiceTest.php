@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Services\AuthService;
 use Illuminate\Auth\AuthenticationException;
@@ -13,6 +14,25 @@ use Tests\TestCase;
 class AuthServiceTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_register_saves_selected_role(): void
+    {
+        $user = app(AuthService::class)->register([
+            'first_name' => 'Jane',
+            'last_name' => 'Doe',
+            'middle_name' => null,
+            'suffix' => null,
+            'role' => UserRole::Employer->value,
+            'email' => 'jane@example.com',
+            'password' => 'password',
+        ]);
+
+        $this->assertTrue($user->isEmployer());
+        $this->assertDatabaseHas('users', [
+            'email' => 'jane@example.com',
+            'role' => UserRole::Employer->value,
+        ]);
+    }
 
     public function test_login_with_correct_credentials_succeeds(): void
     {

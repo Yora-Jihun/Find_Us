@@ -46,7 +46,7 @@ class Login extends Component
         $this->validate();
 
         try {
-            $this->authService->login([
+            $user = $this->authService->login([
                 'email' => $this->email,
                 'password' => $this->password,
             ], $this->remember);
@@ -58,7 +58,7 @@ class Login extends Component
 
         session()->regenerate();
 
-        $this->redirect(route('dashboard'));
+        $this->redirect($user->isEmployer() ? route('employer-dashboard') : route('employee-dashboard'));
     }
 
     public function render(): View

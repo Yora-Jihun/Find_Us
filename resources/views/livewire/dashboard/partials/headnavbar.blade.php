@@ -11,14 +11,14 @@
             <div class="w-px h-6 bg-gray-200"></div>
 
             <div class="relative group">
-                <div class="w-[36px] h-[36px] rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-sm cursor-pointer overflow-hidden ring-2 ring-white">
+                <div class="w-[36px] h-[36px] rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-sm cursor-pointer overflow-hidden ring-2 ring-white">
                     <img src="{{ $this->avatarUrl() }}" class="w-[36px] h-[36px] rounded-full object-cover" alt="Avatar">
                 </div>
 
                 <div class="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl border border-gray-100 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right z-50">
                     <div class="p-4 border-b border-gray-50">
                         <span class="block text-sm font-semibold text-gray-900">{{ auth()->user()->fullname ?? 'User' }}</span>
-                        <span class="block text-xs text-gray-400 mt-0.5">Employee</span>
+                        <span class="block text-xs text-gray-400 mt-0.5">{{ auth()->user()->roleLabel() }}</span>
                     </div>
                     <div class="p-2 space-y-0.5">
                         <a href="{{ route('profile-settings') }}" wire:navigate class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] text-gray-700 hover:bg-gray-50 transition">
